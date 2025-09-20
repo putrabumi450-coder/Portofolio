@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Putra Bumi — Portfolio</title>
+  <meta name="description" content="Putra Bumi — Aspiring Executive Chef. Cook helper, experience in prep, steaming, boiling." />
+  <style>
+    :root{
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#ef4444; /* red-500 */
+      --glass: rgba(255,255,255,0.6);
+      --radius:12px;
+      --maxw:1100px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:24px;
+      display:flex;
+      justify-content:center;
+    }
+    .container{
+      width:100%;
+      max-width:var(--maxw);
+    }
+
+    /* Header */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;
+      height:56px;
+      border-radius:999px;
+      background:linear-gradient(135deg,#f43f5e,#f59e0b);
+      color:white;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      font-size:18px;
+      flex-shrink:0;
+    }
+    nav{display:none}
+    .contact-short{
+      font-size:14px;
+      color:var(--muted);
+    }
+
+    /* Hero */
+    .hero{
+      background:linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.6));
+      padding:18px;
+      border-radius:var(--radius);
+      display:grid;
+      grid-template-columns:1fr;
+      gap:14px;
+      align-items:center;
+    }
+    .hero-left h1{
+      margin:0;
+      font-size:22px;
+      line-height:1.05;
+    }
+    .hero-left p{margin:10px 0 0;color:var(--muted)}
+    .cta{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+      border:1px solid rgba(0,0,0,0.06);
+    }
+    .btn-primary{background:var(--accent);color:white;border:none}
+    .btn-ghost{background:transparent;color:var(--accent)}
+
+    .aside{
+      padding:12px;
+      background:var(--card);
+      border-radius:10px;
+      box-shadow:0 6px 18px rgba(15,23,42,0.06);
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .photo{
+      width:84px;height:84px;border-radius:10px;background:#eef2ff;display:flex;align-items:center;justify-content:center;font-weight:700;color:#334155;
+    }
+    .aside .info small{color:var(--muted)}
+
+    /* cards grid */
+    .grid{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns:1fr;
+      gap:14px;
+    }
+    .card{
+      background:var(--card);
+      padding:14px;
+      border-radius:12px;
+      box-shadow:0 6px 18px rgba(15,23,42,0.05);
+    }
+    .card h3{margin:0 0 8px;font-size:16px}
+    .stats{display:flex;gap:8px;flex-wrap:wrap}
+    .stat{background:var(--glass);padding:10px;border-radius:10px;min-width:110px;text-align:center}
+
+    /* Projects */
+    .projects{display:grid;grid-template-columns:1fr;gap:12px}
+    .proj{display:flex;gap:12px;align-items:flex-start}
+    .proj .thumb{width:84px;height:64px;border-radius:8px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:12px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:#f1f5f9;color:#374151}
+
+    /* Skills & contact */
+    .cols{display:grid;grid-template-columns:1fr;gap:12px}
+    .skills-list{display:flex;flex-wrap:wrap;gap:8px}
+    .skill{padding:8px 10px;background:#fff;border-radius:8px;border:1px solid #eef2ff;font-size:13px}
+
+    form input, form textarea{
+      width:100%;
+      padding:10px;
+      border-radius:8px;
+      border:1px solid #e6edf3;
+      font-size:14px;
+      resize:vertical;
+    }
+    form button{padding:10px 14px;border-radius:8px;border:none;background:var(--accent);color:white;font-weight:600;cursor:pointer}
+
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* Responsive layout for wider screens */
+    @media(min-width:780px){
+      nav{display:flex;gap:18px}
+      .hero{grid-template-columns:1fr 320px}
+      .grid{grid-template-columns:2fr 1fr}
+      .projects{grid-template-columns:1fr 1fr}
+      .cols{grid-template-columns:1fr 320px}
+    }
+
+    /* minor utilities */
+    .muted{color:var(--muted);font-size:14px}
+  </style>
+</head>
+<body>
+  <main class="container" role="main">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden>PB</div>
+        <div>
+          <div style="font-weight:700">Putra Bumi</div>
+          <div class="contact-short">Cook • Aspiring Executive Chef</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#about" class="muted">About</a>
+        <a href="#projects" class="muted">Projects</a>
+        <a href="#contact" class="muted">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Hi, I'm Putra — Aspiring Executive Chef</h1>
+        <p>I have experience as a cook helper in restaurant kitchens: ingredient prep, steaming & boiling, and kitchen hygiene. I'm eager to learn Asian techniques and grow toward becoming an executive chef.</p>
+
+        <div class="cta">
+          <a class="btn btn-primary" href="#contact">Contact Me</a>
+          <a class="btn btn-ghost" href="#projects">See Projects</a>
+        </div>
+
+        <div class="grid" style="margin-top:12px">
+          <div class="card">
+            <h3>About & Skills</h3>
+            <p class="muted">Cook helper with hands-on experience in prepping ingredients, steaming, boiling, and maintaining kitchen cleanliness. Fast learner and team player.</p>
+            <div class="stats" style="margin-top:12px">
+              <div class="stat"><div style="font-weight:700">2+ months</div><small class="muted">Experience</small></div>
+              <div class="stat"><div style="font-weight:700">Full-time</div><small class="muted">Availability</small></div>
+              <div class="stat"><div style="font-weight:700">Bandung</div><small class="muted">Location</small></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Quick Skills</h3>
+            <div class="skills-list" style="margin-top:8px">
+              <div class="skill">Prep (wash/cut)</div>
+              <div class="skill">Steaming & Boiling</div>
+              <div class="skill">Basic Frying</div>
+              <div class="skill">Food Safety</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="aside" aria-label="Profile">
+        <div class="photo">Photo</div>
+        <div class="info">
+          <div style="font-weight:700">Putra Bumi</div>
+          <small class="muted">Cook • Aspiring Executive Chef</small>
+          <div style="margin-top:8px;font-size:14px">08xx-xxxx-xxxx<br>putra.email@example.com</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="projects" style="margin-top:18px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <h2 style="margin:0">Projects & Experience</h2>
+      </div>
+
+      <div class="projects" style="margin-top:12px">
+        <article class="proj card">
+          <div class="thumb">Recipe App</div>
+          <div>
+            <strong>Recipe App</strong>
+            <div class="muted" style="margin-top:6px">Simple recipe manager built with React (mock project). Demonstrates ability to structure projects and think about user flows.</div>
+            <div class="tags"><span class="tag">React</span><span class="tag">JS</span></div>
+          </div>
+        </article>
+
+        <article class="proj card">
+          <div class="thumb">Restaurant Landing</div>
+          <div>
+            <strong>Restaurant Landing</strong>
+            <div class="muted" style="margin-top:6px">Responsive landing page for a local restaurant with menu and booking CTA.</div>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+          </div>
+        </article>
+
+        <article class="proj card">
+          <div class="thumb">Order Tracker</div>
+          <div>
+            <strong>Order Tracker (Mock)</strong>
+            <div class="muted" style="margin-top:6px">Mockup dashboard for kitchen order tracking and ticketing — useful for optimizing kitchen workflow.</div>
+            <div class="tags"><span class="tag">UI</span><span class="tag">Design</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" style="margin-top:18px" class="card">
+      <h3>More about me</h3>
+      <p class="muted">Saya memiliki pengalaman praktis di dapur restoran, terbiasa bekerja dalam tekanan dan menjaga kebersihan. Saya ingin terus belajar teknik memasak baru (termasuk masakan Asian) dan berkembang menuju posisi chef.</p>
+
+      <div style="margin-top:12px;display:flex;gap:12px;flex-wrap:wrap">
+        <div style="flex:1;min-width:220px">
+          <h4 style="margin:6px 0">Responsibilities</h4>
+          <ul style="margin:0;padding-left:18px;color:var(--muted)">
+            <li>Menyiapkan bahan: cuci, potong, cincang</li>
+            <li>Memanaskan dan menyajikan menu sesuai SOP</li>
+            <li>Menjaga kebersihan dan sanitasi area kerja</li>
+          </ul>
+        </div>
+
+        <div style="flex:1;min-width:220px">
+          <h4 style="margin:6px 0">Career Goal</h4>
+          <p class="muted" style="margin:0">Menjadi executive chef dan membuka restoran sendiri. Saat ini fokus mengumpulkan pengalaman dapur profesional dan mempelajari teknik masakan Asian.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:18px" class="card cols">
+      <div>
+        <h3>Contact</h3>
+        <p class="muted">Jika tertarik dengan profil saya, silakan hubungi via telepon atau kirim pesan singkat.</p>
+
+        <form style="margin-top:12px" onsubmit="event.preventDefault(); alert('Form not configured. Silakan hubungi via telepon.');">
+          <input type="text" placeholder="Nama lengkap" required style="margin-bottom:8px" />
+          <input type="email" placeholder="Email atau No. HP" required style="margin-bottom:8px" />
+          <textarea rows="4" placeholder="Pesan singkat..." required style="margin-bottom:8px"></textarea>
+          <button type="submit">Kirim Pesan</button>
+        </form>
+      </div>
+
+      <aside style="padding-left:12px">
+        <div style="background:#fff;border-radius:10px;padding:12px;box-shadow:0 6px 18px rgba(15,23,42,0.04)">
+          <strong>Putra Bumi</strong>
+          <p class="muted" style="margin-top:6px">Cook • Aspiring Executive Chef</p>
+          <p style="margin-top:10px">08xx-xxxx-xxxx<br>putra.email@example.com</p>
+        </div>
+      </aside>
+    </section>
+
+    <footer>© <span id="year"></span> Putra Bumi — Portfolio</footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
